@@ -1,0 +1,299 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+
+*{
+    padding: 0;
+    margin: 0px;
+    box-sizing:border-box;
+}
+
+:root{
+    --primary-color: #065F46;
+    --secondary-color: #F0F0F6;
+    --text-color: #333;
+}
+
+body{
+    font-family: 'Inter', sans-serif;
+    background-color: var(--secondary-color);
+    color: var(--text-color);
+}
+a{
+    text-decoration: none;
+    color: inherit;
+}
+ul li{
+    list-style: none;
+}
+.container{
+    width: 96%;
+    margin: 0 auto;
+}
+
+.row{
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.jcsb{
+    justify-content: space-between;
+}
+.jce{
+    justify-content: space-evenly;
+}
+
+header{
+    height: 100vh; 
+    position: relative;
+}
+
+nav{
+    width: 7%; 
+    background: #fff;
+    position: fixed;
+    top: 0;
+    left: 1%;
+    height: 100vh;
+}
+
+.main-content{
+    width: 87%;
+   margin-left: 10%;
+}
+
+.banner{
+    background: #fff;
+    height: 400px; 
+
+    margin-top: 10px;
+    box-shadow: 4px 4px 0 40px rgba(255, 255, 255, 0.931);
+}
+.shadow{
+  box-shadow: 10px 0px 30px rgba(47, 122, 249, 0.05);
+}
+
+nav ul{
+    display: flex;
+    flex-direction: column;
+    gap: 50px;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+}
+nav ul li a{
+    color: var(--text-color);
+    padding: 10px;
+    font-size: 20px;
+    border-radius: 50%;
+    transition: all .4s;
+    background: var(--secondary-color);
+    outline: 0px solid var(--primary-color);
+
+}
+
+nav ul li a:hover{
+    background: var(--primary-color);
+    color: #fff;
+    outline-width: 1px;
+    outline-offset: 5px;
+}
+
+.banner-image{
+    width: 50%;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+}
+.banner-image img{
+    width: 100%;
+    height: 500px;
+    object-fit:cover;
+    object-position:top;
+    position: absolute;
+    top: -10%;
+    left: 0;
+    z-index: 1;
+}
+
+.banner-text{
+    padding-left: 20px;
+    width: 45%;
+    align-self: center;
+}
+
+.title h1{
+    font-size:45px;
+    font-weight: 700;
+}
+.title h1 span{
+    color:var(--primary-color);
+}
+.paragraph p{
+    font-size: 16px;
+    margin-top: 10px;
+}
+.hero-btn{
+    margin: 25px 0;
+}
+.hero-btn a{
+    padding: 12px 18px;
+    background: var(--primary-color);
+    color: #fff;
+    text-transform: capitalize;
+    border-radius: 6px;
+    outline: 1px solid var(--primary-color);
+    transition: .4s all;
+    font-size: 14px;
+}
+.hero-btn a:hover{
+    outline-offset: -5px;
+    background: #ffffff;
+    color: var(--primary-color)
+}
+
+/* services */
+
+.services{
+    margin-top: 20px;
+    gap: 20px 0;
+}
+
+.card{
+    width: 32%;
+    padding: 35px 15px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0px 0px 5px rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
+    transition: .4s all;
+    position: relative;
+    overflow: hidden;
+}
+
+.card::before{
+    content: '';
+    position: absolute;
+    width: 120%;
+    height: 100%;
+    border-radius: 10px;
+    background: var(--primary-color);
+    z-index: 1;
+    transition: .4s all;
+    opacity: 0.1;
+    transform: translate(-50%, -50%) rotate(45deg);
+    top: 50%;
+    left: 50%;
+}
+.card:hover::before{
+    background: var(--secondary-color);
+    opacity: 0.3;
+}
+.card:hover{
+    box-shadow: 0px 0px 15px rgba(0, 0, 0, 0.2);
+    transform: translateY(-5px);
+    background: var(--primary-color);
+    color: var(--secondary-color);
+}
+.card:hover .image,.card:hover .subtitle,.card:hover .text{
+    color: var(--secondary-color);
+}
+.card .image{
+    color: var(--primary-color);
+    font-size: 50px;
+}
+
+.card .subtitle{
+    font-size: 18px;
+    font-weight: 450;
+    margin-bottom: 10px;
+    text-transform: capitalize;
+}
+
+.card .text{
+    font-size: 15px;
+    color: #767676;
+}
+
+@media screen and (max-width: 1024px){
+    .title h1{
+        font-size: 40px;
+    }
+    .paragraph p{
+        font-size: 14px;
+    }
+    .hero-btn a{
+        font-size: 12px;
+    }
+    nav ul li a{
+        font-size: 15px;
+    }
+}
+
+@media screen and (max-width: 768px){
+    .banner{
+        flex-wrap: wrap-reverse;
+        height: 700px;
+    }
+    .main-content{
+        width: 100%;
+        margin-left: 0;
+    }   
+
+    .banner-image{
+        width: 100%;
+        height: 300px;
+    }
+    .banner-image img{
+        height: 300px;
+        width: 70%;
+        object-fit: cover;
+        object-position: top center;
+        left: 50%;
+        top: 10%;
+        transform: translate(-50%);
+    }
+    .banner-text{
+        width: 100%;
+        padding: 20px;
+    }
+    .card{
+        width: 100%;
+    }
+    nav{
+        width: 100%;
+        height: 60px;
+    }
+    nav ul{
+        flex-direction: row;
+        gap: 0 25px;
+    }
+    nav ul li a{
+        font-size: 20px;
+    }
+}
+
+@media screen and (max-width: 480px){
+    nav ul li a{
+        font-size: 14px;
+    }
+    nav ul{
+        gap: 0 10px;
+    }
+
+    .title h1{
+        font-size: 30px;
+    }
+    .paragraph p{
+        font-size: 12px;   
+    }
+
+    .card .subtitle{
+        font-size: 16px;
+    }
+    .card .text{
+        font-size: 14px;}
+}
